@@ -1,0 +1,1752 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+157 (git sha1 fab4e8ecc, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Running command `read_verilog -sv rtl/pe.sv rtl/systolic_array.sv rtl/input_skew.sv rtl/controller_fsm.sv rtl/matrix_buffers.sv rtl/axi4lite_slave.sv rtl/top.sv; hierarchy -check -top top -chparam N 4; prep -top top -flatten; ltp -noff' --
+
+1. Executing Verilog-2005 frontend: rtl/pe.sv
+Parsing SystemVerilog input from `rtl/pe.sv' to AST representation.
+Generating RTLIL representation for module `\pe'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/systolic_array.sv
+Parsing SystemVerilog input from `rtl/systolic_array.sv' to AST representation.
+Generating RTLIL representation for module `\systolic_array'.
+Warning: Replacing memory \b_val_wire with list of registers. See rtl/systolic_array.sv:56
+Warning: Replacing memory \b_wire with list of registers. See rtl/systolic_array.sv:55
+Warning: Replacing memory \a_val_wire with list of registers. See rtl/systolic_array.sv:50
+Warning: Replacing memory \a_wire with list of registers. See rtl/systolic_array.sv:49
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/input_skew.sv
+Parsing SystemVerilog input from `rtl/input_skew.sv' to AST representation.
+Generating RTLIL representation for module `\input_skew'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/controller_fsm.sv
+Parsing SystemVerilog input from `rtl/controller_fsm.sv' to AST representation.
+Generating RTLIL representation for module `\controller_fsm'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/matrix_buffers.sv
+Parsing SystemVerilog input from `rtl/matrix_buffers.sv' to AST representation.
+Generating RTLIL representation for module `\matrix_buffers'.
+Warning: Replacing memory \c_mem with list of registers. See rtl/matrix_buffers.sv:71
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/axi4lite_slave.sv
+Parsing SystemVerilog input from `rtl/axi4lite_slave.sv' to AST representation.
+Generating RTLIL representation for module `\axi4lite_slave'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/top.sv
+Parsing SystemVerilog input from `rtl/top.sv' to AST representation.
+Generating RTLIL representation for module `\top'.
+Successfully finished Verilog frontend.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \N = 4
+
+9. Executing AST frontend in derive mode using pre-parsed AST for module `\top'.
+Parameter \N = 4
+Generating RTLIL representation for module `$paramod\top\N=s32'00000000000000000000000000000100'.
+
+9.1. Analyzing design hierarchy..
+Top module:  \top
+Used module:     \systolic_array
+Used module:         \pe
+Used module:     \input_skew
+Used module:     \matrix_buffers
+Used module:     \controller_fsm
+Used module:     \axi4lite_slave
+Parameter \N = 4
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+
+9.2. Executing AST frontend in derive mode using pre-parsed AST for module `\systolic_array'.
+Parameter \N = 4
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Generating RTLIL representation for module `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array'.
+Warning: Replacing memory \b_val_wire with list of registers. See rtl/systolic_array.sv:56
+Warning: Replacing memory \b_wire with list of registers. See rtl/systolic_array.sv:55
+Warning: Replacing memory \a_val_wire with list of registers. See rtl/systolic_array.sv:50
+Warning: Replacing memory \a_wire with list of registers. See rtl/systolic_array.sv:49
+Parameter \N = 4
+Parameter \DATA_W = 8
+Parameter \CNT_W = 4
+
+9.3. Executing AST frontend in derive mode using pre-parsed AST for module `\input_skew'.
+Parameter \N = 4
+Parameter \DATA_W = 8
+Parameter \CNT_W = 4
+Generating RTLIL representation for module `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew'.
+Parameter \N = 4
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Parameter \IDX_W = 4
+
+9.4. Executing AST frontend in derive mode using pre-parsed AST for module `\matrix_buffers'.
+Parameter \N = 4
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Parameter \IDX_W = 4
+Generating RTLIL representation for module `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers'.
+Warning: Replacing memory \c_mem with list of registers. See rtl/matrix_buffers.sv:71
+Parameter \N = 4
+Parameter \CYCLE_W = 32
+Parameter \CNT_W = 4
+
+9.5. Executing AST frontend in derive mode using pre-parsed AST for module `\controller_fsm'.
+Parameter \N = 4
+Parameter \CYCLE_W = 32
+Parameter \CNT_W = 4
+Generating RTLIL representation for module `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm'.
+Parameter \N = 4
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Parameter \ADDR_W = 32
+Parameter \AXID_W = 32
+Parameter \IDX_W = 4
+
+9.6. Executing AST frontend in derive mode using pre-parsed AST for module `\axi4lite_slave'.
+Parameter \N = 4
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Parameter \ADDR_W = 32
+Parameter \AXID_W = 32
+Parameter \IDX_W = 4
+Generating RTLIL representation for module `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+
+9.7. Executing AST frontend in derive mode using pre-parsed AST for module `\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Generating RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Reprocessing module systolic_array because instantiated module $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe has become available.
+Generating RTLIL representation for module `\systolic_array'.
+Warning: Replacing memory \b_val_wire with list of registers. See rtl/systolic_array.sv:56
+Warning: Replacing memory \b_wire with list of registers. See rtl/systolic_array.sv:55
+Warning: Replacing memory \a_val_wire with list of registers. See rtl/systolic_array.sv:50
+Warning: Replacing memory \a_wire with list of registers. See rtl/systolic_array.sv:49
+
+9.8. Analyzing design hierarchy..
+Top module:  \top
+Used module:     $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array
+Used module:         \pe
+Used module:     $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew
+Used module:     $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers
+Used module:     $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm
+Used module:     $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Reprocessing module $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array because instantiated module $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe has become available.
+Generating RTLIL representation for module `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array'.
+Warning: Replacing memory \b_val_wire with list of registers. See rtl/systolic_array.sv:56
+Warning: Replacing memory \b_wire with list of registers. See rtl/systolic_array.sv:55
+Warning: Replacing memory \a_val_wire with list of registers. See rtl/systolic_array.sv:50
+Warning: Replacing memory \a_wire with list of registers. See rtl/systolic_array.sv:49
+
+9.9. Analyzing design hierarchy..
+Top module:  \top
+Used module:     $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array
+Used module:         \pe
+Used module:     $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew
+Used module:     $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers
+Used module:     $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm
+Used module:     $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe'.
+
+9.10. Analyzing design hierarchy..
+Top module:  \top
+Used module:     $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe
+Used module:     $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew
+Used module:     $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers
+Used module:     $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm
+Used module:     $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave
+
+9.11. Analyzing design hierarchy..
+Top module:  \top
+Used module:     $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe
+Used module:     $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew
+Used module:     $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers
+Used module:     $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm
+Used module:     $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave
+Removing unused module `\systolic_array'.
+Removing unused module `$paramod\top\N=s32'00000000000000000000000000000100'.
+Removing unused module `\axi4lite_slave'.
+Removing unused module `\matrix_buffers'.
+Removing unused module `\controller_fsm'.
+Removing unused module `\input_skew'.
+Removing unused module `\pe'.
+Removed 7 unused modules.
+
+10. Executing PREP pass.
+
+10.1. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1.1. Analyzing design hierarchy..
+Top module:  \top
+Used module:     $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe
+Used module:     $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew
+Used module:     $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers
+Used module:     $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm
+Used module:     $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave
+
+10.1.2. Analyzing design hierarchy..
+Top module:  \top
+Used module:     $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe
+Used module:     $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew
+Used module:     $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers
+Used module:     $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm
+Used module:     $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave
+Removed 0 unused modules.
+
+10.2. Executing PROC pass (convert processes to netlists).
+
+10.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $rtl/axi4lite_slave.sv:310$proc$716 in module $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.
+Marked 11 switch rules as full_case in process $rtl/axi4lite_slave.sv:261$proc$699 in module $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.
+Marked 2 switch rules as full_case in process $rtl/axi4lite_slave.sv:203$proc$687 in module $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.
+Marked 15 switch rules as full_case in process $rtl/axi4lite_slave.sv:141$proc$668 in module $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.
+Marked 4 switch rules as full_case in process $rtl/controller_fsm.sv:92$proc$638 in module $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.
+Marked 5 switch rules as full_case in process $rtl/controller_fsm.sv:59$proc$636 in module $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.
+Removed 1 dead cases from process $rtl/matrix_buffers.sv:93$proc$633 in module $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.
+Marked 1 switch rules as full_case in process $rtl/matrix_buffers.sv:93$proc$633 in module $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.
+Marked 4 switch rules as full_case in process $rtl/matrix_buffers.sv:66$proc$504 in module $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.
+Marked 33 switch rules as full_case in process $rtl/input_skew.sv:39$proc$416 in module $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.
+Marked 1 switch rules as full_case in process $rtl/pe.sv:55$proc$723 in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.
+Removed a total of 1 dead cases.
+
+10.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 156 assignments to connections.
+
+10.2.4. Executing PROC_INIT pass (extract init attributes).
+
+10.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+10.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~86 debug messages>
+
+10.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:310$proc$716'.
+Creating decoders for process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:261$proc$699'.
+Creating decoders for process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+Creating decoders for process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:141$proc$668'.
+Creating decoders for process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+Creating decoders for process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:92$proc$638'.
+Creating decoders for process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:59$proc$636'.
+Creating decoders for process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:93$proc$633'.
+Creating decoders for process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+Creating decoders for process `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.$rtl/input_skew.sv:39$proc$416'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1199'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1198'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1197'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1196'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1195'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1194'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1193'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1192'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1191'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1190'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1189'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1188'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1187'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1186'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1185'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1184'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1183'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1182'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1181'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1180'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1179'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1178'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1177'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1176'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1175'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1174'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1173'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1172'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1171'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1170'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1169'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1168'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1167'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1166'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1165'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1164'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1163'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1162'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1161'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1160'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1159'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1158'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1157'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1156'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1155'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1154'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1153'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1152'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1151'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1150'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1149'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1148'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1147'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1146'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1145'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1144'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1143'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1142'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1141'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1140'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1139'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1138'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1137'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1136'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1135'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1134'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1133'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1132'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1131'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1130'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1129'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1128'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1127'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1126'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1125'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1124'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1123'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1122'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1121'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1120'.
+Creating decoders for process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:91$proc$1093'.
+Creating decoders for process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:55$proc$723'.
+Creating decoders for process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:47$proc$721'.
+<suppressed ~242 debug messages>
+
+10.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\rd_data_comb' from process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:261$proc$699'.
+No latch inferred for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\rd_resp_comb' from process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:261$proc$699'.
+No latch inferred for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\start_cmd' from process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:141$proc$668'.
+No latch inferred for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\clear_cmd' from process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:141$proc$668'.
+No latch inferred for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\a_wr_en' from process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:141$proc$668'.
+No latch inferred for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\b_wr_en' from process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:141$proc$668'.
+No latch inferred for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\wr_resp_comb' from process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:141$proc$668'.
+No latch inferred for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\pe_clr' from process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+No latch inferred for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\pe_en' from process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+No latch inferred for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\skew_en' from process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+No latch inferred for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\capture_en' from process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+No latch inferred for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\busy' from process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+No latch inferred for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\done' from process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+No latch inferred for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\state_out' from process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+No latch inferred for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\next_state' from process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:59$proc$636'.
+No latch inferred for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$mem2reg_rd$\c_mem$rtl/matrix_buffers.sv:93$469_DATA' from process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:93$proc$633'.
+No latch inferred for signal `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.\a_valid_out' from process `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.$rtl/input_skew.sv:39$proc$416'.
+No latch inferred for signal `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.\b_valid_out' from process `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.$rtl/input_skew.sv:39$proc$416'.
+No latch inferred for signal `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.\a_edge_flat' from process `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.$rtl/input_skew.sv:39$proc$416'.
+No latch inferred for signal `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.\b_edge_flat' from process `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.$rtl/input_skew.sv:39$proc$416'.
+No latch inferred for signal `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.\t_ext' from process `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.$rtl/input_skew.sv:39$proc$416'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[19]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1199'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[19]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1198'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[19]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1197'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[19]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1196'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[18]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1195'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[18]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1194'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[18]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1193'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[18]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1192'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[17]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1191'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[17]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1190'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[17]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1189'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[17]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1188'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[16]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1187'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[16]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1186'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[16]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1185'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[16]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1184'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[15]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1183'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[15]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1182'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[14]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1181'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[14]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1180'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[14]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1179'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[14]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1178'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[13]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1177'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[13]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1176'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[13]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1175'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[13]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1174'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[12]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1173'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[12]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1172'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[12]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1171'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[12]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1170'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[11]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1169'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[11]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1168'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[11]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1167'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[11]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1166'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[9]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1165'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[9]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1164'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[10]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1163'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[10]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1162'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[8]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1161'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[8]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1160'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[9]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1159'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[9]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1158'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[7]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1157'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[7]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1156'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[8]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1155'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[8]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1154'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[6]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1153'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[6]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1152'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[7]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1151'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[7]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1150'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[4]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1149'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[4]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1148'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[6]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1147'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[6]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1146'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[3]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1145'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[3]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1144'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[5]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1143'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[5]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1142'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[2]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1141'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[2]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1140'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[4]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1139'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[4]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1138'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[1]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1137'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[1]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1136'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[3]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1135'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[3]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1134'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[2]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1133'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[2]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1132'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[1]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1131'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[1]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1130'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_val_wire[0]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1129'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\b_wire[0]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1128'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[15]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1127'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[15]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1126'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[10]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1125'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[10]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1124'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[5]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1123'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[5]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1122'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_val_wire[0]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1121'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\a_wire[0]' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1120'.
+No latch inferred for signal `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.\_unused_edges' from process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:91$proc$1093'.
+No latch inferred for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.\prod' from process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:47$proc$721'.
+No latch inferred for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.\prod_ext' from process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:47$proc$721'.
+
+10.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\rvalid_r' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:310$proc$716'.
+  created $dff cell `$procdff$3032' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\rdata_r' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:310$proc$716'.
+  created $dff cell `$procdff$3033' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\rresp_r' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:310$proc$716'.
+  created $dff cell `$procdff$3034' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\aw_seen' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+  created $dff cell `$procdff$3035' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\aw_addr_reg' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+  created $dff cell `$procdff$3036' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\w_seen' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+  created $dff cell `$procdff$3037' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\w_data_reg' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+  created $dff cell `$procdff$3038' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\w_strb_reg' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+  created $dff cell `$procdff$3039' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\bvalid_r' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+  created $dff cell `$procdff$3040' with positive edge clock.
+Creating register for signal `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.\bresp_r' using process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+  created $dff cell `$procdff$3041' with positive edge clock.
+Creating register for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\compute_t' using process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:92$proc$638'.
+  created $dff cell `$procdff$3042' with positive edge clock.
+Creating register for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\cycle_count' using process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:92$proc$638'.
+  created $dff cell `$procdff$3043' with positive edge clock.
+Creating register for signal `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.\state' using process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:92$proc$638'.
+  created $dff cell `$procdff$3044' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$fordecl_block$136.idx' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3045' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$fordecl_block$138.idx' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3046' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[0]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3047' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[1]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3048' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[2]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3049' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[3]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3050' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[4]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3051' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[5]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3052' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[6]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3053' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[7]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3054' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[8]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3055' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[9]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3056' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[10]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3057' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[11]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3058' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[12]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3059' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[13]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3060' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[14]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3061' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.\c_mem[15]' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3062' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3063' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3064' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3065' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3066' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3067' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3068' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3069' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3070' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3071' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3072' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3073' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3074' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3075' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3076' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3077' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3078' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3079' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3080' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3081' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3082' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3083' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3084' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3085' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3086' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3087' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3088' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3089' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3090' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3091' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3092' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3093' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3094' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_ADDR' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3095' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_DATA' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3096' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3097' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_ADDR' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3098' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_DATA' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3099' with positive edge clock.
+Creating register for signal `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN' using process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+  created $dff cell `$procdff$3100' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.\a_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:55$proc$723'.
+  created $dff cell `$procdff$3101' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.\a_valid_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:55$proc$723'.
+  created $dff cell `$procdff$3102' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.\b_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:55$proc$723'.
+  created $dff cell `$procdff$3103' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.\b_valid_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:55$proc$723'.
+  created $dff cell `$procdff$3104' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.\acc_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:55$proc$723'.
+  created $dff cell `$procdff$3105' with positive edge clock.
+
+10.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:310$proc$716'.
+Removing empty process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:310$proc$716'.
+Found and cleaned up 11 empty switches in `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:261$proc$699'.
+Removing empty process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:261$proc$699'.
+Found and cleaned up 5 empty switches in `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+Removing empty process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:203$proc$687'.
+Found and cleaned up 15 empty switches in `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:141$proc$668'.
+Removing empty process `$paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.$rtl/axi4lite_slave.sv:141$proc$668'.
+Removing empty process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:144$proc$644'.
+Found and cleaned up 6 empty switches in `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:92$proc$638'.
+Removing empty process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:92$proc$638'.
+Found and cleaned up 5 empty switches in `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:59$proc$636'.
+Removing empty process `$paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.$rtl/controller_fsm.sv:59$proc$636'.
+Found and cleaned up 1 empty switch in `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:93$proc$633'.
+Removing empty process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:93$proc$633'.
+Found and cleaned up 4 empty switches in `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+Removing empty process `$paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.$rtl/matrix_buffers.sv:66$proc$504'.
+Found and cleaned up 33 empty switches in `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.$rtl/input_skew.sv:39$proc$416'.
+Removing empty process `$paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.$rtl/input_skew.sv:39$proc$416'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1199'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1198'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1197'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1196'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1195'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1194'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1193'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1192'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1191'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1190'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1189'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1188'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1187'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1186'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1185'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1184'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1183'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1182'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1181'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1180'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1179'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1178'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1177'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1176'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1175'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1174'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1173'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1172'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1171'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1170'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1169'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1168'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1167'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1166'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1165'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1164'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1163'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1162'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1161'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1160'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1159'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1158'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1157'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1156'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1155'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1154'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1153'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1152'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1151'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1150'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1149'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1148'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1147'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1146'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1145'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1144'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1143'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1142'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1141'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1140'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:78$proc$1139'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:77$proc$1138'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:76$proc$1137'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:75$proc$1136'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1135'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1134'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1133'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1132'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1131'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1130'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:56$proc$1129'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:55$proc$1128'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1127'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1126'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1125'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1124'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1123'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1122'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:50$proc$1121'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:49$proc$1120'.
+Removing empty process `$paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.$rtl/systolic_array.sv:91$proc$1093'.
+Found and cleaned up 3 empty switches in `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:55$proc$723'.
+Removing empty process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:55$proc$723'.
+Removing empty process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.$rtl/pe.sv:47$proc$721'.
+Cleaned up 86 empty switches.
+
+10.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.
+<suppressed ~34 debug messages>
+Optimizing module $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.
+<suppressed ~64 debug messages>
+Optimizing module $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.
+Optimizing module top.
+
+10.3. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave...
+Checking module $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm...
+Checking module $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers...
+Checking module $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew...
+Checking module $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array...
+Checking module $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe...
+Checking module top...
+Found and reported 0 problems.
+
+10.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$8971148df0ba3723f2b79af031e0779495957556\axi4lite_slave.
+Deleting now unused module $paramod$e262d7283af471b6bfa15a3bfb67e009250f32bf\controller_fsm.
+Deleting now unused module $paramod$aa7517c6a6301cf9494b103e160c3119d7ced37f\matrix_buffers.
+Deleting now unused module $paramod$8027c0d8336402aa45989077ba2e389fa5b2aab8\input_skew.
+Deleting now unused module $paramod$f2eb0311b149fb73e4b196845a4528fcfa977b84\systolic_array.
+Deleting now unused module $paramod$174639793641f67d9f356196e99aa2188f4235c1\pe.
+<suppressed ~21 debug messages>
+
+10.5. Executing FUTURE pass.
+
+10.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+10.7. Executing CHECK pass (checking for obvious problems).
+Checking module top...
+Found and reported 0 problems.
+
+10.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 131 unused cells and 1636 unused wires.
+<suppressed ~166 debug messages>
+
+10.9. Executing OPT pass (performing simple optimizations).
+
+10.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+10.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 1123 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 1062 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 1047 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~228 debug messages>
+Removed a total of 76 cells.
+
+10.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2550.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2556.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2562.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2568.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2574.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2580.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2586.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2592.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2598.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2604.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2610.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2616.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2622.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2628.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2634.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2640.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2646.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2652.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2658.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2664.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2670.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2676.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2682.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2688.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2694.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2700.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2706.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2712.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2718.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2724.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2730.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2736.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2742.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2748.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2754.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2760.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2766.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2772.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2778.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2784.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2790.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2796.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2802.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2808.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2814.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2820.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2826.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2832.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2838.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2844.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2850.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2856.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2862.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2868.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2874.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2880.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2886.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2892.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2898.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2904.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2910.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2916.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$2922.
+    dead port 2/2 on $mux $flatten\u_skew.$procmux$3003.
+    dead port 2/2 on $mux $flatten\u_buf.$procmux$2295.
+    dead port 2/2 on $mux $flatten\u_buf.$procmux$2301.
+    dead port 2/2 on $mux $flatten\u_buf.$procmux$2307.
+    dead port 2/2 on $mux $flatten\u_buf.$procmux$2313.
+    dead port 2/2 on $mux $flatten\u_buf.$procmux$2319.
+    dead port 2/2 on $mux $flatten\u_buf.$procmux$2325.
+    dead port 1/2 on $mux $flatten\u_fsm.$procmux$2233.
+    dead port 2/2 on $mux $flatten\u_fsm.$procmux$2235.
+    dead port 2/2 on $mux $flatten\u_fsm.$procmux$2241.
+    dead port 2/2 on $mux $flatten\u_fsm.$procmux$2249.
+    dead port 2/2 on $mux $flatten\u_fsm.$procmux$2259.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1224.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1227.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1230.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1233.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1236.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1239.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1242.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1245.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1251.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1254.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1257.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1260.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1263.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1266.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1269.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1272.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1278.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1281.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1284.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1287.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1290.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1293.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1296.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1302.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1305.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1308.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1311.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1314.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1317.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1320.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1326.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1329.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1332.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1335.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1338.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1341.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1344.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1350.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1353.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1356.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1359.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1362.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1365.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1368.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1374.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1377.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1380.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1383.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1386.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1389.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1395.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1398.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1401.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1404.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1407.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1410.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1416.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1419.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1422.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1425.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1428.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1431.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1437.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1440.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1443.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1446.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1449.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1452.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1458.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1461.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1464.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1467.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1470.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1476.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1479.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1482.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1485.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1488.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1494.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1497.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1500.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1503.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1509.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1512.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1515.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1518.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1524.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1527.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1530.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1536.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1539.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1542.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1548.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1551.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1557.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1560.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1566.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1572.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1630.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1633.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1636.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1639.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1642.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1644.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1651.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1654.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1657.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1660.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1663.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1665.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1672.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1675.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1678.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1681.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1684.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1686.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1693.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1696.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1699.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1702.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1704.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1711.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1714.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1717.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1720.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1722.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1729.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1732.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1735.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1738.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1740.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1747.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1750.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1753.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1756.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1758.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1765.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1768.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1771.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1773.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1780.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1783.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1786.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1788.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1795.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1798.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1801.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1803.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1810.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1813.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1815.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1822.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1825.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1827.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1834.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1837.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1839.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1847.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1850.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1853.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1856.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1858.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1861.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1863.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1871.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1874.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1877.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1880.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1882.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1885.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1887.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1895.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1898.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1901.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1903.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1906.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1908.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1916.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1919.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1922.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1924.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1927.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1929.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1937.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1940.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1943.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1945.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1948.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1950.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1958.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1961.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1964.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1966.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1969.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1971.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1979.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1982.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1984.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1987.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$1989.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$1997.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2000.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2002.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2005.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2007.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2015.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2018.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2020.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2023.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2025.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2033.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2035.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2038.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2040.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2048.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2050.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2053.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2055.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2063.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2065.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2068.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2070.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2077.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2080.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2082.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2089.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2092.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2094.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2101.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2104.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2106.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2113.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2115.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2122.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2124.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2131.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2133.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2140.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2142.
+    dead port 1/2 on $mux $flatten\u_axi.$procmux$2149.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2151.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2157.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2163.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2169.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2175.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2181.
+    dead port 2/2 on $mux $flatten\u_axi.$procmux$2184.
+Removed 322 multiplexer ports.
+<suppressed ~876 debug messages>
+
+10.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2292:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\u_buf.$procmux$2292_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\u_buf.$procmux$2292_Y [0]
+      New connections: $flatten\u_buf.$procmux$2292_Y [7:1] = { $flatten\u_buf.$procmux$2292_Y [0] $flatten\u_buf.$procmux$2292_Y [0] $flatten\u_buf.$procmux$2292_Y [0] $flatten\u_buf.$procmux$2292_Y [0] $flatten\u_buf.$procmux$2292_Y [0] $flatten\u_buf.$procmux$2292_Y [0] $flatten\u_buf.$procmux$2292_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2310:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\u_buf.$procmux$2310_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\u_buf.$procmux$2310_Y [0]
+      New connections: $flatten\u_buf.$procmux$2310_Y [7:1] = { $flatten\u_buf.$procmux$2310_Y [0] $flatten\u_buf.$procmux$2310_Y [0] $flatten\u_buf.$procmux$2310_Y [0] $flatten\u_buf.$procmux$2310_Y [0] $flatten\u_buf.$procmux$2310_Y [0] $flatten\u_buf.$procmux$2310_Y [0] $flatten\u_buf.$procmux$2310_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2331:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$501_EN[7:0]$538 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2334:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$500_EN[7:0]$537 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2337:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$499_EN[7:0]$536 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2340:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$498_EN[7:0]$535 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2343:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$497_EN[7:0]$534 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2346:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$496_EN[7:0]$533 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2349:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$495_EN[7:0]$532 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2352:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$494_EN[7:0]$531 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2355:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$493_EN[7:0]$530 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2358:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$492_EN[7:0]$529 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2361:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$491_EN[7:0]$528 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2364:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$490_EN[7:0]$527 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2367:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$489_EN[7:0]$526 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2370:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$488_EN[7:0]$525 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2373:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$487_EN[7:0]$524 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2376:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$486_EN[7:0]$523 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2379:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$485_EN[7:0]$522 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2382:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$484_EN[7:0]$521 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2385:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$483_EN[7:0]$520 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2388:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$482_EN[7:0]$519 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2391:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$481_EN[7:0]$518 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2394:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$480_EN[7:0]$517 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2397:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$479_EN[7:0]$516 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2400:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$478_EN[7:0]$515 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2403:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$477_EN[7:0]$514 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2406:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$476_EN[7:0]$513 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2409:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$475_EN[7:0]$512 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2412:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$474_EN[7:0]$511 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2415:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$473_EN[7:0]$510 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2418:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$472_EN[7:0]$509 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2421:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:70$471_EN[7:0]$508 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2424:
+      Old ports: A=8'11111111, B=8'00000000, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507
+      New ports: A=1'1, B=1'0, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:69$470_EN[7:0]$507 [0] }
+  Optimizing cells in module \top.
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2427:
+      Old ports: A=8'00000000, B=$flatten\u_buf.$2$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$597, Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544
+      New ports: A=1'0, B=$flatten\u_buf.$procmux$2292_Y [0], Y=$flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [0]
+      New connections: $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [7:1] = { $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [0] $flatten\u_buf.$0$memwr$\b_mem$rtl/matrix_buffers.sv:79$503_EN[7:0]$544 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_buf.$procmux$2436:
+      Old ports: A=8'00000000, B=$flatten\u_buf.$2$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$591, Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541
+      New ports: A=1'0, B=$flatten\u_buf.$procmux$2310_Y [0], Y=$flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [0]
+      New connections: $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [7:1] = { $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [0] $flatten\u_buf.$0$memwr$\a_mem$rtl/matrix_buffers.sv:75$502_EN[7:0]$541 [0] }
+  Optimizing cells in module \top.
+Performed a total of 36 changes.
+
+10.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 725 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 682 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 678 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 674 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 670 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 666 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~177 debug messages>
+Removed a total of 59 cells.
+
+10.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 0 unused cells and 452 unused wires.
+<suppressed ~1 debug messages>
+
+10.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+<suppressed ~1 debug messages>
+
+10.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~472 debug messages>
+
+10.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+Performed a total of 0 changes.
+
+10.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 665 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+10.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+10.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+10.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~472 debug messages>
+
+10.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \top.
+Performed a total of 0 changes.
+
+10.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 665 cells of `\top'.
+Finding duplicate cells in `\top'.
+Removed a total of 0 cells.
+
+10.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+
+10.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+10.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+10.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$620$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$621$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$622$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$623$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$624$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$625$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$626$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$627$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$628$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$629$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$630$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$631$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$632$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$615$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$616$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$617$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$618$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$619$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3106 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3107 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3108 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3109 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3110 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3111 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3112 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3113 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3114 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3115 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3116 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3117 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3118 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3119 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3120 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3121 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3122 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3123 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3124 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3125 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3126 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3127 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3128 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3129 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3130 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3131 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3132 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3133 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3134 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3135 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3136 (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory init port top.$flatten\u_buf.$auto$proc_memwr.cc:47:proc_memwr$3137 (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$611$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$607$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$603$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$612$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$608$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$604$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$601$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$613$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$609$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:99$memrd$605$\a_mem (u_buf.a_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$602$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$614$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$610$\b_mem (u_buf.b_mem).
+Removed top 28 address bits (of 32) from memory read port top.$flatten\u_buf.$rtl/matrix_buffers.sv:100$memrd$606$\b_mem (u_buf.b_mem).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:296$le$712 ($le).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:296$ge$711 ($ge).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:288$le$709 ($le).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:288$ge$708 ($ge).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:280$le$706 ($le).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:280$ge$705 ($ge).
+Removed top 28 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:277$eq$704 ($eq).
+Removed top 28 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:274$eq$703 ($eq).
+Removed top 29 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:271$eq$702 ($eq).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:256$sub$697 ($sub).
+Removed top 26 bits (of 32) from port Y of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:256$sub$697 ($sub).
+Removed top 26 bits (of 32) from port A of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:256$sub$697 ($sub).
+Removed top 8 bits (of 9) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:256$sub$697 ($sub).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:255$sub$695 ($sub).
+Removed top 26 bits (of 32) from port Y of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:255$sub$695 ($sub).
+Removed top 26 bits (of 32) from port A of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:255$sub$695 ($sub).
+Removed top 8 bits (of 9) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:255$sub$695 ($sub).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:254$sub$693 ($sub).
+Removed top 26 bits (of 32) from port Y of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:254$sub$693 ($sub).
+Removed top 26 bits (of 32) from port A of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:254$sub$693 ($sub).
+Removed top 8 bits (of 9) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:254$sub$693 ($sub).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:194$le$685 ($le).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:194$ge$684 ($ge).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:187$le$682 ($le).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:187$ge$681 ($ge).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:180$le$679 ($le).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:180$ge$678 ($ge).
+Removed top 28 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:177$eq$676 ($eq).
+Removed top 28 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:176$eq$674 ($eq).
+Removed top 29 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:175$eq$673 ($eq).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:133$sub$666 ($sub).
+Removed top 26 bits (of 32) from port Y of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:133$sub$666 ($sub).
+Removed top 26 bits (of 32) from port A of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:133$sub$666 ($sub).
+Removed top 8 bits (of 9) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:133$sub$666 ($sub).
+Removed top 23 bits (of 32) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:132$sub$664 ($sub).
+Removed top 26 bits (of 32) from port Y of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:132$sub$664 ($sub).
+Removed top 26 bits (of 32) from port A of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:132$sub$664 ($sub).
+Removed top 8 bits (of 9) from port B of cell top.$flatten\u_axi.$rtl/axi4lite_slave.sv:132$sub$664 ($sub).
+Removed top 1 bits (of 2) from mux cell top.$flatten\u_axi.$procmux$1627 ($mux).
+Removed top 24 bits (of 32) from mux cell top.$flatten\u_axi.$procmux$1414 ($mux).
+Removed top 24 bits (of 32) from mux cell top.$flatten\u_axi.$procmux$1324 ($mux).
+Removed top 1 bits (of 3) from port B of cell top.$flatten\u_fsm.$rtl/controller_fsm.sv:148$eq$648 ($eq).
+Removed top 1 bits (of 3) from port B of cell top.$flatten\u_fsm.$rtl/controller_fsm.sv:146$eq$646 ($eq).
+Removed top 2 bits (of 3) from port B of cell top.$flatten\u_fsm.$rtl/controller_fsm.sv:145$eq$645 ($eq).
+Removed top 3 bits (of 4) from port B of cell top.$flatten\u_fsm.$rtl/controller_fsm.sv:120$add$642 ($add).
+Removed top 31 bits (of 32) from port B of cell top.$flatten\u_fsm.$rtl/controller_fsm.sv:116$add$640 ($add).
+Removed top 3 bits (of 4) from port B of cell top.$flatten\u_buf.$procmux$2283_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell top.$flatten\u_buf.$procmux$2282_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell top.$flatten\u_buf.$procmux$2281_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell top.$flatten\u_buf.$procmux$2280_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell top.$flatten\u_buf.$procmux$2279_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell top.$flatten\u_buf.$procmux$2278_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell top.$flatten\u_buf.$procmux$2277_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell top.$flatten\u_skew.$rtl/input_skew.sv:49$eq$452 ($eq).
+Removed top 1 bits (of 4) from port B of cell top.$flatten\u_skew.$rtl/input_skew.sv:49$eq$448 ($eq).
+Removed top 1 bits (of 4) from port B of cell top.$flatten\u_skew.$rtl/input_skew.sv:49$eq$444 ($eq).
+Removed top 2 bits (of 4) from port B of cell top.$flatten\u_skew.$rtl/input_skew.sv:49$eq$440 ($eq).
+Removed top 2 bits (of 4) from port B of cell top.$flatten\u_skew.$rtl/input_skew.sv:49$eq$439 ($eq).
+Removed top 3 bits (of 4) from port B of cell top.$flatten\u_skew.$rtl/input_skew.sv:49$eq$438 ($eq).
+Converting cell top.$flatten\u_sa.\gen_row[3].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[3].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[3].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[3].gen_col[2].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[3].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[3].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[3].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[3].gen_col[1].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[3].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[3].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[3].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[3].gen_col[0].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[2].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[2].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[2].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[2].gen_col[3].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[2].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[2].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[2].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[2].gen_col[2].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[2].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[2].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[2].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[2].gen_col[1].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[2].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[2].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[2].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[2].gen_col[0].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[1].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[1].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[1].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[1].gen_col[3].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[1].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[1].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[1].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[1].gen_col[2].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[1].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[1].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[1].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[1].gen_col[1].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[1].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[1].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[1].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[1].gen_col[0].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[0].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[0].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[0].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[0].gen_col[3].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[0].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[0].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[0].gen_col[2].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[0].gen_col[2].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[0].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[0].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[0].gen_col[1].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[0].gen_col[1].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[0].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[0].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[0].gen_col[0].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[0].gen_col[0].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Converting cell top.$flatten\u_sa.\gen_row[3].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul) from unsigned to signed.
+Removed top 8 bits (of 16) from port A of cell top.$flatten\u_sa.\gen_row[3].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 8 bits (of 16) from port B of cell top.$flatten\u_sa.\gen_row[3].gen_col[3].u_pe.$rtl/pe.sv:48$mul$722 ($mul).
+Removed top 16 bits (of 32) from port B of cell top.$flatten\u_sa.\gen_row[3].gen_col[3].u_pe.$rtl/pe.sv:64$add$727 ($add).
+Removed top 26 bits (of 32) from wire top.$flatten\u_axi.$rtl/axi4lite_slave.sv:132$sub$664_Y.
+Removed top 26 bits (of 32) from wire top.$flatten\u_axi.$rtl/axi4lite_slave.sv:133$sub$666_Y.
+Removed top 1 bits (of 2) from wire top.$flatten\u_axi.$15\wr_resp_comb[1:0].
+Removed top 26 bits (of 32) from wire top.$flatten\u_axi.$rtl/axi4lite_slave.sv:254$sub$693_Y.
+Removed top 26 bits (of 32) from wire top.$flatten\u_axi.$rtl/axi4lite_slave.sv:255$sub$695_Y.
+Removed top 26 bits (of 32) from wire top.$flatten\u_axi.$rtl/axi4lite_slave.sv:256$sub$697_Y.
+Removed top 24 bits (of 32) from wire top.$flatten\u_axi.$7\rd_data_comb[31:0].
+Removed top 24 bits (of 32) from wire top.$flatten\u_axi.$9\rd_data_comb[31:0].
+
+10.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+10.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+10.13. Executing OPT pass (performing simple optimizations).
+
+10.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module top.
+
+10.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\top'.
+Computing hashes of 599 cells of `\top'.
+Finding duplicate cells in `\top'.
+Computing hashes of 596 cells of `\top'.
+Finding duplicate cells in `\top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+10.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+10.13.4. Finished fast OPT passes.
+
+10.14. Executing SORT pass.
+
+10.15. Printing statistics.
+
+=== top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      916 wires
+    11567 wire bits
+      482 public wires
+     6728 public wire bits
+       19 ports
+      148 port bits
+      596 cells
+       18   $add
+       93   $dff
+       32   $eq
+        6   $ge
+        6   $le
+       35   $logic_and
+       12   $logic_not
+        7   $logic_or
+        2   $mem_v2
+       16   $mul
+      341   $mux
+        3   $pmux
+        2   $reduce_bool
+       21   $scopeinfo
+        2   $sub
+
+10.16. Executing CHECK pass (checking for obvious problems).
+Checking module top...
+Found and reported 0 problems.
+
+11. Executing LTP pass (find longest path).
+
+Longest topological path in top (length=15):
+    0: \u_fsm.state [2]
+    1: \pe_en (via $flatten\u_fsm.$rtl/controller_fsm.sv:146$eq$646)
+    2: $flatten\u_fsm.$rtl/controller_fsm.sv:149$logic_or$651_Y (via $flatten\u_fsm.$rtl/controller_fsm.sv:149$logic_or$651)
+    3: \u_axi.busy (via $flatten\u_fsm.$rtl/controller_fsm.sv:149$logic_or$653)
+    4: $flatten\u_axi.$procmux$1223_CMP (via $flatten\u_axi.$rtl/axi4lite_slave.sv:297$logic_or$715)
+    5: $flatten\u_axi.$11\rd_resp_comb[1:0] [0] (via $flatten\u_axi.$procmux$1249)
+    6: $flatten\u_axi.$10\rd_resp_comb[1:0] [0] (via $flatten\u_axi.$procmux$1275)
+    7: $flatten\u_axi.$8\rd_resp_comb[1:0] [0] (via $flatten\u_axi.$procmux$1371)
+    8: $flatten\u_axi.$6\rd_resp_comb[1:0] [0] (via $flatten\u_axi.$procmux$1455)
+    9: $flatten\u_axi.$5\rd_resp_comb[1:0] [0] (via $flatten\u_axi.$procmux$1506)
+   10: $flatten\u_axi.$4\rd_resp_comb[1:0] [0] (via $flatten\u_axi.$procmux$1533)
+   11: $flatten\u_axi.$3\rd_resp_comb[1:0] [0] (via $flatten\u_axi.$procmux$1554)
+   12: $flatten\u_axi.$2\rd_resp_comb[1:0] [0] (via $flatten\u_axi.$procmux$1569)
+   13: \u_axi.rd_resp_comb [0] (via $flatten\u_axi.$procmux$1578)
+   14: $flatten\u_axi.$procmux$1201_Y [0] (via $flatten\u_axi.$procmux$1201)
+   15: $flatten\u_axi.$0\rresp_r[1:0] [0] (via $flatten\u_axi.$procmux$1204)
+   ff: \u_axi.rresp_r [1] (via $flatten\u_axi.$procdff$3034)
+
+Warnings: 5 unique messages, 18 total
+End of script. Logfile hash: 352fadc6f7
+Yosys 0.72+157 (git sha1 fab4e8ecc, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 3% 8x read_verilog (0 sec), 3% 7x opt_expr (0 sec), ...

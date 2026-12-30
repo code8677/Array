@@ -1,0 +1,43 @@
+{
+  "n2": {
+    "N": 2,
+    "seed": 1042,
+    "directed_count": 12,
+    "random_count": 1000,
+    "total_cases": 1012,
+    "directed_names": [
+      "all_zero",
+      "identity_left",
+      "identity_right",
+      "mul_by_zero",
+      "all_positive",
+      "all_negative",
+      "mixed_signs",
+      "all_max_127",
+      "all_min_128",
+      "min_x_max",
+      "alternating_extremes",
+      "phase1_worked"
+    ]
+  },
+  "n4": {
+    "N": 4,
+    "seed": 42,
+    "directed_count": 11,
+    "random_count": 1000,
+    "total_cases": 1011,
+    "directed_names": [
+      "all_zero",
+      "identity_left",
+      "identity_right",
+      "mul_by_zero",
+      "all_positive",
+      "all_negative",
+      "mixed_signs",
+      "all_max_127",
+      "all_min_128",
+      "min_x_max",
+      "alternating_extremes"
+    ]
+  }
+}

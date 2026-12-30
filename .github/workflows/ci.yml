@@ -1,0 +1,39 @@
+name: RTL Lint & Simulation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Verilator, Icarus Verilog, and Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator iverilog python3-pip
+          python3 -m pip install -r requirements.txt
+
+      - name: Check tool versions
+        run: |
+          verilator --version
+          iverilog -V | head -n 1
+          python3 --version
+
+      - name: Run Python golden model & regenerate vectors
+        run: |
+          python3 python/golden_model.py
+          python3 python/generate_vectors.py --num-random 1000 --seed 42
+          python3 python/performance_analysis.py --freq-mhz 100 --iters 5000
+
+      - name: Run Verilator lint (N=2, 4, 8)
+        run: bash scripts/run_verilator.sh
+
+      - name: Run Icarus Verilog unit + top-level regressions
+        run: bash scripts/run_iverilog.sh

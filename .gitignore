@@ -1,0 +1,45 @@
+# Verilator C++ build outputs
+obj_dir/
+obj_dir_*/
+
+# Simulation binaries & waveform dumps
+*.vvp
+*.vcd
+*.fst
+*.ghw
+*.exe
+reports/simulation/*.vvp
+reports/simulation/*.vcd
+reports/simulation/*.exe
+
+# Large generated synthesis netlists & raw temporary dumps
+reports/synthesis/ecp5_*.json
+reports/synthesis/yosys_xc7_ltp_*.log
+reports/coverage/*.dat
+
+# SymbiYosys generated work directories (re-run `sby -f *.sby` to reproduce)
+verification/formal/*_bmc/
+verification/formal/*_cover/
+verification/formal/*/
+*.sqlite
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Vivado generated project/temp files (keep scripts/*.tcl & constraints/*.xdc)
+*.jou
+*.str
+*.pb
+*.dcp
+.Xil/
+vivado*.log
+vivado*.backup.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
